@@ -5,7 +5,7 @@ import { Form, Input, Select } from "antd";
 
 import MDEditor from "@uiw/react-md-editor";
 
-export const PostEdit = () => {
+export const SaleEdit = () => {
   const { formProps, saveButtonProps, query: queryResult } = useForm();
 
   const postData = queryResult?.data?.data;

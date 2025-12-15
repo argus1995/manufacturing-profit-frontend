@@ -5,7 +5,7 @@ import { Form, Input, Select } from "antd";
 
 import MDEditor from "@uiw/react-md-editor";
 
-export const PostCreate = () => {
+export const SaleCreate = () => {
   const { formProps, saveButtonProps } = useForm();
 
   const { selectProps: categorySelectProps } = useSelect({

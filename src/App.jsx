@@ -15,7 +15,6 @@ import { BrowserRouter, Routes, Route, Outlet } from "react-router";
 import "@ant-design/v5-patch-for-react-19";
 import "@refinedev/antd/dist/reset.css";
 
-import { PostList, PostCreate, PostEdit, PostShow } from "./pages/posts";
 import {
   ProductList,
   ProductCreate,
@@ -28,6 +27,10 @@ import {
   ProductionEdit,
   ProductionShow,
 } from "./pages/productions";
+import { SaleList } from "./pages/sales/list";
+import { SaleCreate } from "./pages/sales/create";
+import { SaleEdit } from "./pages/sales/edit";
+import { SaleShow } from "./pages/sales/show";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -59,6 +62,16 @@ const App = () => {
               label: "Produksi",
             },
           },
+          {
+            name: "sales",
+            list: "/sales",
+            create: "/sales/create",
+            edit: "/sales/edit/:id",
+            show: "/sales/show/:id",
+            meta: {
+              label: "Penjualan",
+            },
+          },
         ]}
         notificationProvider={useNotificationProvider}
         options={{
@@ -88,6 +101,13 @@ const App = () => {
               <Route path="create" element={<ProductionCreate />} />
               <Route path="edit/:id" element={<ProductionEdit />} />
               <Route path="show/:id" element={<ProductionShow />} />
+            </Route>
+
+            <Route path="sales">
+              <Route index element={<SaleList />} />
+              <Route path="create" element={<SaleCreate />} />
+              <Route path="edit/:id" element={<SaleEdit />} />
+              <Route path="show/:id" element={<SaleShow />} />
             </Route>
 
             <Route path="*" element={<ErrorComponent />} />
