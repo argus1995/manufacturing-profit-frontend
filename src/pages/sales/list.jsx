@@ -43,7 +43,7 @@ export const SaleList = () => {
           <CreateButton icon={<PlusOutlined />}>Tambah Data</CreateButton>
         </Space>
       )}
-      title="Data Produk"
+      title="Data Penjualan"
     >
       <Table {...tableProps} rowKey="id" pagination={false}>
         <Table.Column

@@ -31,6 +31,15 @@ import { SaleList } from "./pages/sales/list";
 import { SaleCreate } from "./pages/sales/create";
 import { SaleEdit } from "./pages/sales/edit";
 import { SaleShow } from "./pages/sales/show";
+import { DirectCostList } from "./pages/direct-costs/list";
+import { DirectCostCreate } from "./pages/direct-costs/create";
+import { DirectCostEdit } from "./pages/direct-costs/edit";
+import { DirectCostShow } from "./pages/direct-costs/show";
+import { OperationalCostList } from "./pages/operational-costs/list";
+import { OperationalCostCreate } from "./pages/operational-costs/create";
+import { OperationalCostEdit } from "./pages/operational-costs/edit";
+import { OperationalCostShow } from "./pages/operational-costs/show";
+import { DashboardPage } from "./pages/dashboard-page";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -42,6 +51,13 @@ const App = () => {
         dataProvider={dataProvider(API_URL)}
         routerProvider={routerProvider}
         resources={[
+          {
+            name: "dashboard",
+            list: "/",
+            meta: {
+              label: "Beranda",
+            },
+          },
           {
             name: "products",
             list: "/products",
@@ -60,6 +76,26 @@ const App = () => {
             show: "/productions/show/:id",
             meta: {
               label: "Produksi",
+            },
+          },
+          {
+            name: "direct-costs",
+            list: "/direct-costs",
+            create: "/direct-costs/create",
+            edit: "/direct-costs/edit/:id",
+            show: "/direct-costs/show/:id",
+            meta: {
+              label: "Biaya Produksi",
+            },
+          },
+          {
+            name: "operational-costs",
+            list: "/operational-costs",
+            create: "/operational-costs/create",
+            edit: "/operational-costs/edit/:id",
+            show: "/operational-costs/show/:id",
+            meta: {
+              label: "Biaya Operasional",
             },
           },
           {
@@ -87,7 +123,7 @@ const App = () => {
               </ThemedLayout>
             }
           >
-            <Route index element={<NavigateToResource resource="posts" />} />
+            <Route path="/" element={<DashboardPage />} />
 
             <Route path="products">
               <Route index element={<ProductList />} />
@@ -101,6 +137,20 @@ const App = () => {
               <Route path="create" element={<ProductionCreate />} />
               <Route path="edit/:id" element={<ProductionEdit />} />
               <Route path="show/:id" element={<ProductionShow />} />
+            </Route>
+
+            <Route path="direct-costs">
+              <Route index element={<DirectCostList />} />
+              <Route path="create" element={<DirectCostCreate />} />
+              <Route path="edit/:id" element={<DirectCostEdit />} />
+              <Route path="show/:id" element={<DirectCostShow />} />
+            </Route>
+
+            <Route path="operational-costs">
+              <Route index element={<OperationalCostList />} />
+              <Route path="create" element={<OperationalCostCreate />} />
+              <Route path="edit/:id" element={<OperationalCostEdit />} />
+              <Route path="show/:id" element={<OperationalCostShow />} />
             </Route>
 
             <Route path="sales">

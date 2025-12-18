@@ -38,7 +38,7 @@ export const ProductionList = () => {
           <CreateButton icon={<PlusOutlined />}>Tambah Data</CreateButton>
         </Space>
       )}
-      title="Data Produk"
+      title="Data Produksi"
     >
       <Table {...tableProps} rowKey="id" pagination={false}>
         <Table.Column
